@@ -50,6 +50,7 @@
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap');
 header {
     display: flex;
     flex-direction: column;
@@ -60,7 +61,7 @@ div {
     justify-content: space-between;
 }
 h1 {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: "Space Grotesk";
     font-size: 20px;
     color: white;
 }
@@ -78,6 +79,8 @@ form img {
     width: 20px;
 }
 input {
+    font-family: "IBM Plex Mono";
+    font-size: 11px;
     flex: 1;
     min-width: 0;
     background: transparent;
@@ -95,7 +98,7 @@ button {
     cursor: pointer;
 }
 nav img {
-    width: 20px;
+    width: 16px;
 }
 ul {
     list-style: none;
@@ -116,7 +119,8 @@ li a{
     flex: 1;
 }
 nav a {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: "Manrope";
+    font-weight: bold;
     text-decoration: none;
     color: #8E8885;
 }

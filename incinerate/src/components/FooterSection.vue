@@ -11,7 +11,7 @@ import twitter from '../assets/icons/twitter.svg'
             <img :src="perfil" alt="Foto de perfil">
             <div>
                 <p class="nome">Matheus M.</p>
-                <p>@boy_duro</p>
+                <p class="usr">@boy_duro</p>
             </div>
             <img class="config" :src="config" alt="Configurações">
         </div>
@@ -29,6 +29,7 @@ import twitter from '../assets/icons/twitter.svg'
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
 footer {
     display: flex;
     flex-direction: column;
@@ -41,6 +42,10 @@ div {
 }
 p {
     margin: 0;
+}
+.usr {
+    font-family: "Spline Sans Mono";
+    font-size: 12px;
 }
 .perfil {
     gap: 12px;
@@ -65,9 +70,12 @@ p {
 }
 .nome {
     color: white;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: "Raleway";
 }
 .direitos {
+    font-family: "Manrope";
+    font-size: 13px;
+    font-weight: bold;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
