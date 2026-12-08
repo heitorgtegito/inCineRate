@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import perfil from '../assets/perfil.png'
+import config from '../assets/config.svg'
+import insta from '../assets/insta.svg'
+import twitter from '../assets/twitter.svg'
+</script>
+
+<template>
+    <footer>
+        <div class="perfil">
+            <img :src="perfil" alt="Foto de perfil">
+            <div>
+                <p class="nome">Matheus M.</p>
+                <p>@boy_duro</p>
+            </div>
+            <img class="config" :src="config" alt="Configurações">
+        </div>
+
+        <div class="direitos">
+            <p>© 2026 InCineRate</p>
+            <p>Watch. Rate. Ignite</p>
+        </div>
+
+        <div class="redes">
+            <a src=""><img :src="insta" alt=""></a>
+            <a src=""><img :src="twitter" alt=""></a>
+        </div>
+    </footer>
+</template>
+
+<style scoped>
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: auto;
+}
+div {
+    display: flex;
+    align-items: center;
+}
+p {
+    margin: 0;
+}
+.perfil {
+    gap: 12px;
+    border-top: 1px solid #332C2C;
+    padding-top: 12px;
+}
+.perfil div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    color: #8E8885;
+}
+.perfil img {
+    width: 36px;
+    height: 36px;
+}
+.perfil .config {
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+}
+.nome {
+    color: white;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.direitos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    color: #8E8885;
+}
+.redes {
+    gap: 16px;
+}
+.redes img {
+    width: 30px;
+    height: 30px;
+}
+</style>
