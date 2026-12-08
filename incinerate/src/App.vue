@@ -8,22 +8,28 @@
     <HeaderSection />
     <FooterSection />
   </aside>
+  <main>
+
+  </main>
 </template>
 
 <style scoped>
 aside {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 300px;
-    height: 100vh;
-    padding: 15px;
-    box-sizing: border-box;
-    background-color: #252020;
-    border: 2px solid #332C2C;
-    border-top: none;
-    border-left: none;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  padding: 15px;
+  box-sizing: border-box;
+  background-color: #252020;
+  border: 2px solid #332C2C;
+  border-top: none;
+  border-left: none;
+}
+main {
+  margin-left: 308px;
 }
 </style>

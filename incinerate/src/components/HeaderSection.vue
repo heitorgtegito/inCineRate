@@ -1,12 +1,12 @@
 <script setup lang="ts">
-    import notification from '../assets/notification.svg'
-    import lupa from '../assets/lupa.svg'
-    import dado from '../assets/dado.svg'
-    import home from '../assets/home.svg'
-    import discover from '../assets/discover.svg'
-    import diary from '../assets/diary.svg'
-    import burnlist from '../assets/burnlist.svg'
-    import playlist from '../assets/playlist.svg'
+    import notification from '../assets/icons/notification.svg'
+    import lupa from '../assets/icons/lupa.svg'
+    import dado from '../assets/icons/dado.svg'
+    import home from '../assets/icons/home.svg'
+    import discover from '../assets/icons/discover.svg'
+    import diary from '../assets/icons/diary.svg'
+    import burnlist from '../assets/icons/burnlist.svg'
+    import playlist from '../assets/icons/playlist.svg'
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import perfil from '../assets/perfil.png'
-import config from '../assets/config.svg'
-import insta from '../assets/insta.svg'
-import twitter from '../assets/twitter.svg'
+import perfil from '../assets/icons/perfil.png'
+import config from '../assets/icons/config.svg'
+import insta from '../assets/icons/insta.svg'
+import twitter from '../assets/icons/twitter.svg'
 </script>
 
 <template>
@@ -54,6 +54,7 @@ p {
     color: #8E8885;
 }
 .perfil img {
+    border-radius: 50%;
     width: 36px;
     height: 36px;
 }
