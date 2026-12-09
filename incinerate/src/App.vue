@@ -9,7 +9,7 @@
     <FooterSection />
   </aside>
   <main>
-
+    <RouterView />
   </main>
 </template>
 
