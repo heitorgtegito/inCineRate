@@ -7,6 +7,10 @@ const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
     idsCarrossel.includes(filme.id)
 )
+const idsHeats = [1, 2, 3, 4]
+const filmesHeats = filmes.filter(filme =>
+    idsHeats.includes(filme.id)
+)
 </script>
 
 <template>
@@ -43,18 +47,26 @@ const filmesCarrossel = filmes.filter(filme =>
 
     <section>
         <h2>Trending Heats</h2>
-        <p>Films burning up, discussions, igniting debates and dominating the community index.</p>
-        <div>
-            <!-- AQUI VAI SER PRA COLOCAR OS FILMES COM V-FOR E DIV -->
+        <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+        <div class="heats">
+            <div v-for="(filme) in filmesHeats" :key="filme.id">
+                <img :src="filme.poster">
+                <div>
+                    <h3>{{ filme.titulo }}</h3>
+                    <p>{{ filme.ano }} - {{ filme.diretor }}</p>
+                    <p class="genero">{{ filme.genero }}</p>
+                </div> 
+            </div>            
         </div>
+
     </section>
 </template>
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
 .carousel {
-    width: 979px;
-    height: 476px;
+    max-width: 1152px;
+    max-height: 560px;
 }
 
 .carousel-inner {
@@ -117,12 +129,48 @@ const filmesCarrossel = filmes.filter(filme =>
     background-color: #252020;
     color: #F5F0E8;
 }
+section {
+    padding: 52px 8px;
+}
 section h2 {
     font-family: "Space Grotesk";
     color: white;
 }
-section p {
+.infoheat {
     font-family: "Manrope";
     color: #8E8885;
+    border-bottom: solid 1px #8E8885;
+    width: 1140px;
+    padding-bottom: 10px;
+}
+.heats {
+    display: flex;
+    gap: 32px;
+}
+section div {
+    background-color: #252020;
+    border-radius: 8px;
+    width: 259px;
+}
+section img {
+    border-radius: 8px;
+    max-width: 259px;
+    max-height: 392px;
+}
+section div div div {
+    padding: 10px;
+}
+section h3 {
+    font-family: "Archivo Black";
+    font-size: 15px;
+    color: white;
+}
+section div p {
+    font-family: "Manrope";
+    font-size: 13px;
+    color: #FFD0B0;
+}
+.genero {
+    font-family: "IBM Plex Mono";
 }
 </style>

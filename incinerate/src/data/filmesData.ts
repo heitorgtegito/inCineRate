@@ -1,5 +1,6 @@
 import type { Filme } from '../types/filmes'
-import imagem from '../assets/posters/Imagem.png'
+import imagem from '../assets/posters/carrossel.png'
+import poster from '../assets/posters/poster.png'
 
 export const filmes: Filme[] = [
     {
@@ -9,7 +10,7 @@ export const filmes: Filme[] = [
         ano: 1980,
         genero: 'Fantasy',
         sinopse: 'Depois que o Império domina a Aliança Rebelde, Luke Skywalker começa a treinar com o Mestre Jedi Yoda, enquanto Darth Vader e o caçador de recompensas Boba Fett perseguem seus amigos pela galáxia.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -19,7 +20,7 @@ export const filmes: Filme[] = [
         ano: 2002,
         genero: 'Drama',
         sinopse: 'Dadinho (Douglas Silva) e Buscapé são grandes amigos, que cresceram juntos imersos em um universo de muita violência. Na Cidade de Deus, favela carioca conhecida por ser um dos locais mais violentos do Rio de Janeiro, os caminhos das duas crianças divergem, quando um se esforça para se tornar um fotógrafo e o outro o chefe do tráfico.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -29,7 +30,7 @@ export const filmes: Filme[] = [
         ano: 2001,
         genero: 'Fantasy',
         sinopse: 'Harry Potter (Daniel Radcliffe) é um garoto órfão de 10 anos que vive infeliz com seus tios, os Dursley. Até que, repentinamente, ele recebe uma carta contendo um convite para ingressar em Hogwarts, uma famosa escola especializada em formar jovens bruxos.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -39,7 +40,7 @@ export const filmes: Filme[] = [
         ano: 2026,
         genero: 'Drama',
         sinopse: 'Eu Sou o Rocky narra como Sylvester Stallone apostou em si mesmo para interpretar o papel-título de destaque em Rocky.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -49,7 +50,7 @@ export const filmes: Filme[] = [
         ano: 2002,
         genero: 'Fantasy',
         sinopse: 'Numa terra fantástica e única, chamada Terra-Média, um hobbit (seres de estatura entre 80 cm e 1,20 m, com pés peludos e bochechas um pouco avermelhadas) recebe de presente de seu tio o Um Anel, um anel mágico e maligno que precisa ser destruído antes que caia nas mãos do mal.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -59,7 +60,7 @@ export const filmes: Filme[] = [
         ano: 2026,
         genero: 'Fantasy',
         sinopse: 'Após o fim da Guerra de Troia, o herói grego Odisseu (Matt Damon) inicia uma longa, perigosa e mítica jornada de volta para sua casa em Ítaca.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -69,7 +70,7 @@ export const filmes: Filme[] = [
         ano: 2023,
         genero: 'Drama',
         sinopse: 'Em Close, seguimos a história de dois super próximos, Leo e Rémi, ambos com 13 anos, acabam tendo a amizade interrompida.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     },
     {
@@ -79,7 +80,7 @@ export const filmes: Filme[] = [
         ano: 2017,
         genero: 'Drama',
         sinopse: 'O jovem Elio está enfrentando outro verão preguiçoso na casa de seus pais na bela e lânguida paisagem italiana. Mas tudo muda com a chegada de Oliver, um acadêmico que veio ajudar a pesquisa de seu pai.',
-        poster: '',
+        poster: poster,
         carrossel: imagem
     }
 ]
