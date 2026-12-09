@@ -2,6 +2,7 @@
 import { filmes } from '../data/filmesData'
 import burnlist from '../assets/icons/listadd.svg'
 import rate from '../assets/icons/ratecomb.svg'
+import perfil from '../assets/icons/perfil.png'
 
 const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
@@ -45,7 +46,7 @@ const filmesHeats = filmes.filter(filme =>
         </button>
     </div>
 
-    <section>
+    <section class="filmes">
         <h2>Trending Heats</h2>
         <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
         <div class="heats">
@@ -58,7 +59,30 @@ const filmesHeats = filmes.filter(filme =>
                 </div> 
             </div>            
         </div>
+    </section>
 
+    <section class="opinioes">
+        <section class="hottakes">
+            <h2>Hot Takes</h2>
+            <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+
+            <div>
+                <div class="perfil">
+                    <img :src="perfil" alt="">
+                    <div>
+                        <p class="nome">Matheus M.</p>
+                        <p>Reviewed <a href="">Star Wars</a></p>
+                    </div>
+                </div>
+
+                <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Recent Opinions</h2>
+            <p>Live Activity</p>
+        </section>
     </section>
 </template>
 
@@ -113,13 +137,13 @@ const filmesHeats = filmes.filter(filme =>
     padding: 5px;
     border-radius: 6px;
     font-family: "Raleway";
-    font-weight: bold;
     font-size: 12px;
 }
 .botoes button img {
     margin: 4px;
 }
 .avaliacao {
+    font-weight: bold;
     border: None;
     background-color: #FF572E;
     color: #171313;
@@ -152,25 +176,49 @@ section div {
     border-radius: 8px;
     width: 259px;
 }
-section img {
+.filmes img {
     border-radius: 8px;
     max-width: 259px;
     max-height: 392px;
 }
-section div div div {
+.filmes div div div {
     padding: 10px;
 }
-section h3 {
+.filmes h3 {
     font-family: "Archivo Black";
     font-size: 15px;
     color: white;
 }
-section div p {
+.filmes div p {
     font-family: "Manrope";
     font-size: 13px;
     color: #FFD0B0;
 }
 .genero {
     font-family: "IBM Plex Mono";
+}
+.hottakes div {
+    width: 710px;
+    height: 199px;
+}
+.perfil {
+    padding: 20px;
+    display: flex;
+}
+.perfil img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px
+}
+.perfil p.nome {
+    color: white;
+}
+.perfil p {
+    font-family: "Manrope";
+    color: #8E8885;
+}
+.perfil a {
+    text-decoration: None;
+    color: white;
 }
 </style>
