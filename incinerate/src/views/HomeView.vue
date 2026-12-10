@@ -145,10 +145,48 @@ const filmesHeats = filmes.filter(filme =>
             </div>
         </section>
     </section>
+
+    <section class="colecoes">
+        <h2>Curated Collections</h2>
+        <p>Handpicked cinema rosters assembled by critics and guest directors.</p>
+
+        <div>
+            <div class="colecaoinfo">
+                <p class="tipocolecao">DIRECTOR FOCUS</p>
+                <p>12 Films</p>
+            </div>
+            <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
+            <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
+            <div>
+                <p>By <a href="">@Egito</a></p>
+                <p class="notamedia">95% Avg Heat</p>
+            </div>
+            <div class="colecaoinfo">
+                <p class="tipocolecao">DIRECTOR FOCUS</p>
+                <p>12 Films</p>
+            </div>
+            <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
+            <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
+            <div>
+                <p>By <a href="">@Egito</a></p>
+                <p class="notamedia">95% Avg Heat</p>
+            </div>
+            <div class="colecaoinfo">
+                <p class="tipocolecao">DIRECTOR FOCUS</p>
+                <p>12 Films</p>
+            </div>
+            <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
+            <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
+            <div>
+                <p>By <a href="">@Egito</a></p>
+                <p class="notamedia">95% Avg Heat</p>
+            </div>
+        </div>
+    </section>
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
 .carousel {
     max-width: 1152px;
     max-height: 560px;
@@ -383,5 +421,54 @@ p.nota {
     font-family: "Spline Sans Mono";
     font-size: 13px;
     color: #8E8885;
+}
+.colecoes h2 {
+    font-family: "Playfair Display";
+    color: white;
+}
+.colecoes p {
+    font-family: "Raleway";
+    color: #8E8885;
+}
+.colecoes > div {
+    padding: 11px;
+    background-color: #252020;
+    width: 373px;
+    height: 214px;
+    border: 1px solid #332C2C;
+    border-radius: 20px;
+}
+div.colecaoinfo p {
+    font-family: "Spline Sans Mono";
+    color: #8E8885;
+}
+.colecaoinfo p.tipocolecao {
+    font-family: "Spline Sans Mono";
+    color: #FF572E;
+}
+.colecoes h3 {
+    font-family: "Playfair Display";
+    font-size: 19px;
+    color: white;
+}
+.colecoes > div > p {
+    font-size: 13px;
+}
+.colecoes div div {
+    display: flex;
+    justify-content: space-between;
+}
+.colecoes div div p {
+    font-family: "Raleway";
+    font-size: 15px;
+    color: #8E8885;
+}
+.colecoes div div p a {
+    text-decoration: None;
+    color: #F5F0E8;
+}
+.colecoes p.notamedia {
+    font-family: "Spline Sans Mono";
+    color: #FFD0B0;
 }
 </style>
