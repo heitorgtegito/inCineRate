@@ -54,6 +54,12 @@
 header {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+form {
+    width: 100%;
+    box-sizing: border-box;
 }
 div {
     display: flex;

@@ -35,6 +35,7 @@ footer {
     flex-direction: column;
     gap: 24px;
     margin-top: auto;
+    width: 100%;
 }
 div {
     display: flex;

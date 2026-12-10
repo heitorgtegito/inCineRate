@@ -198,12 +198,16 @@ const filmesHeats = filmes.filter(filme =>
 .tudo {
     display: flex;
     flex-direction: column;
-    margin-left: 20px;
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    box-sizing: border-box;
     border: 2px solid #332C2C;
     border-radius: 5px;
     padding: 0 10px;
 }
 .carousel {
+    width: 100%;
     max-width: 1152px;
     max-height: 560px;
 }
@@ -278,7 +282,7 @@ section h2 {
 .infoheat {
     font-family: "Manrope";
     border-bottom: solid 1px #8E8885;
-    width: 1140px;
+    width: 100%;
     padding-bottom: 10px;
 }
 .hottakes .infoheat, .filmes .infoheat {
@@ -287,16 +291,20 @@ section h2 {
 .heats {
     display: flex;
     gap: 32px;
+    width: 100%;
 }
-.heats div {
+.heats > div {
     background-color: #252020;
     border-radius: 8px;
-    width: 259px;
+    flex: 1;
+    min-width: 0;
 }
 .filmes img {
     border-radius: 8px;
+    width: 100%;
     max-width: 259px;
     max-height: 392px;
+    object-fit: cover;
 }
 .filmes div div div {
     padding: 10px;
@@ -318,10 +326,16 @@ section h2 {
     display: flex;
     align-items: flex-start;
     gap: 32px;
+    width: 100%;
+}
+.hottakes {
+    flex: 1;
+    min-width: 0;
 }
 .hottakes > div {
-    width: 710px;
+    width: 100%;
     height: 199px;
+    box-sizing: border-box;
     background-color: #252020;
     border: 1px solid #332C2C;
     border-radius: 8px;
@@ -385,8 +399,9 @@ section h2 {
     display: flex;
     align-items: center;
     gap: 24px;
-    width: 376px;
+    width: 100%;
     height: 102px;
+    box-sizing: border-box;
     background-color: #252020;
     border: 1px solid #332C2C;
     border-radius: 16px;
@@ -424,7 +439,8 @@ p.nota {
     color: #FF572E;
 }
 .recopinioes {
-    width: 390px;
+    width: 35%;
+    min-width: 0;
 }
 .infoopn {
     display: flex;
@@ -441,6 +457,7 @@ p.nota {
 .colecoes > div {
     display: flex;
     gap: 15px;
+    width: 100%;
 }
 .colecoes h2 {
     font-family: "Playfair Display";
@@ -453,13 +470,15 @@ p.nota {
 .colecoes > p {
     border-bottom: 1px solid #8E8885;
     padding-bottom: 10px;
-    width: 1150px;
+    width: 100%;
 }
 .colecoes .cardcolecao {
     padding: 11px;
     background-color: #252020;
-    width: 373px;
+    flex: 1;
+    min-width: 0;
     height: 214px;
+    box-sizing: border-box;
     border: 1px solid #332C2C;
     border-radius: 20px;
 }

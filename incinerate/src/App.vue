@@ -15,21 +15,24 @@
 
 <style scoped>
 aside {
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 300px;
-  height: 100vh;
-  padding: 15px;
-  box-sizing: border-box;
-  background-color: #252020;
-  border: 2px solid #332C2C;
-  border-top: none;
-  border-left: none;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20vw;
+    height: 100vh;
+    padding: 15px;
+    box-sizing: border-box;
+    background-color: #252020;
+    border: 2px solid #332C2C;
+    border-top: none;
+    border-left: none;
 }
 main {
-  margin-left: 308px;
+    width: calc(80vw - 8px);
+    min-width: 0;
+    margin-left: calc(20vw + 8px);
+    box-sizing: border-box;
 }
 </style>
