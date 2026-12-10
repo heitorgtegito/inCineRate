@@ -3,6 +3,8 @@ import { filmes } from '../data/filmesData'
 import burnlist from '../assets/icons/listadd.svg'
 import rate from '../assets/icons/ratecomb.svg'
 import perfil from '../assets/icons/perfil.png'
+import valorheat from '../assets/icons/valorheat.svg'
+import poster from '../assets/posters/poster.png'
 
 const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
@@ -73,15 +75,74 @@ const filmesHeats = filmes.filter(filme =>
                         <p class="nome">Matheus M.</p>
                         <p>Reviewed <a href="">Star Wars</a></p>
                     </div>
+                    <div class="valorheat">
+                        <p><img :src="valorheat">98% Heat</p>
+                    </div>
+                </div>
+
+                <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
+            </div>
+            <div>
+                <div class="perfil">
+                    <img :src="perfil" alt="">
+                    <div>
+                        <p class="nome">Matheus M.</p>
+                        <p>Reviewed <a href="">Star Wars</a></p>
+                    </div>
+                    <div class="valorheat">
+                        <p><img :src="valorheat">98% Heat</p>
+                    </div>
                 </div>
 
                 <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
             </div>
         </section>
 
-        <section>
-            <h2>Recent Opinions</h2>
-            <p>Live Activity</p>
+        <section class="recopinioes">
+            <div class="infoopn">
+                <h2>Recent Opinions</h2>
+                <p>Live Activity</p>
+            </div>
+            
+
+            <div>
+                <div class="caixaopn">
+                    <img :src="poster">
+                    <div>
+                        <h3>The Zone of Interest</h3>
+                        <p>Rated by <a href="">@Egito</a></p>
+                        <p>12mins ago</p>
+                    </div>
+                    <div class="combustion">
+                        <p class="nota">88%</p>
+                        <p>COMBUSTION</p>
+                    </div>
+                </div>
+                <div class="caixaopn">
+                    <img :src="poster">
+                    <div>
+                        <h3>The Zone of Interest</h3>
+                        <p>Rated by <a href="">@Egito</a></p>
+                        <p>12mins ago</p>
+                    </div>
+                    <div class="combustion">
+                        <p class="nota">88%</p>
+                        <p>COMBUSTION</p>
+                    </div>
+                </div>
+                <div class="caixaopn">
+                    <img :src="poster">
+                    <div>
+                        <h3>The Zone of Interest</h3>
+                        <p>Rated by <a href="">@Egito</a></p>
+                        <p>12mins ago</p>
+                    </div>
+                    <div class="combustion">
+                        <p class="nota">88%</p>
+                        <p>COMBUSTION</p>
+                    </div>
+                </div>
+            </div>
         </section>
     </section>
 </template>
@@ -162,16 +223,18 @@ section h2 {
 }
 .infoheat {
     font-family: "Manrope";
-    color: #8E8885;
     border-bottom: solid 1px #8E8885;
     width: 1140px;
     padding-bottom: 10px;
+}
+.hottakes .infoheat, .filmes .infoheat {
+    color: #8E8885;
 }
 .heats {
     display: flex;
     gap: 32px;
 }
-section div {
+.heats div {
     background-color: #252020;
     border-radius: 8px;
     width: 259px;
@@ -197,9 +260,28 @@ section div {
 .genero {
     font-family: "IBM Plex Mono";
 }
-.hottakes div {
+.opinioes {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+.hottakes > div {
     width: 710px;
     height: 199px;
+    background-color: #252020;
+    border: 1px solid #332C2C;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.hottakes .infoheat {
+    width: 100%;
+}
+.hottakes p {
+    font-family: "Manrope";
+    color: #F5F0E8;
+}
+.hottakes > div > p {
+    padding: 0 20px;
 }
 .perfil {
     padding: 20px;
@@ -212,13 +294,94 @@ section div {
 }
 .perfil p.nome {
     color: white;
+    font-size: 16px;
+
 }
 .perfil p {
-    font-family: "Manrope";
+    font-size: 13px;
     color: #8E8885;
+    margin: 0 15px;
 }
 .perfil a {
     text-decoration: None;
     color: white;
+}
+.valorheat {
+    width: 98px;
+    height: 26px;
+    margin-left: auto;
+    font-family: "IBM Plex Mono";
+    font-weight: bold;
+    background-color: #171313;
+    border: 1px solid #FF572E4D;
+    border-radius: 6px;
+}
+.valorheat p {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #FFD0B0;
+}
+.valorheat img {
+    width: 14px;
+    height: 14px;
+}
+.caixaopn {
+    margin-top: 15px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 376px;
+    height: 102px;
+    background-color: #252020;
+    border: 1px solid #332C2C;
+    border-radius: 16px;
+}
+.caixaopn img {
+    width: 48px;
+    height: 64px;
+    border-radius: 6px;
+}
+.caixaopn h3 {
+    font-family: "Raleway";
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    margin: 0 0 6px;
+}
+.caixaopn p {
+    font-family: "Raleway";
+    font-size: 12px;
+    color: #8E8885;
+    margin: 0;
+}
+.caixaopn a {
+    text-decoration: None;
+    color: #F5F0E8;
+}
+.combustion {
+    text-align: right;
+    margin-left: auto;
+    font-family: "Spline Sans Mono";
+    font-weight: bold;
+}
+p.nota {
+    font-size: 17px;
+    color: #FF572E;
+}
+.recopinioes {
+    width: 390px;
+}
+.infoopn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #8E8885;
+    padding-bottom: 33px;
+}
+.infoopn p {
+    font-family: "Spline Sans Mono";
+    font-size: 13px;
+    color: #8E8885;
 }
 </style>
