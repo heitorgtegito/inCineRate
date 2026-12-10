@@ -17,176 +17,192 @@ const filmesHeats = filmes.filter(filme =>
 </script>
 
 <template>
-    <div id="carouselExample" class="carousel slide carrossel-home">
-        <div class="carousel-inner">
-            <div v-for="(filme, index) in filmesCarrossel" :key="filme.id" class="carousel-item" :class="{ active: index === 0 }">
-                <img :src="filme.carrossel" class="d-block w-100" :alt="filme.titulo">
-                <div class="conteudo-slide">
-                    <div class="informacoes">
-                        <h2>{{ filme.titulo }}</h2>
-                        <p>{{ filme.sinopse }}</p>
-                    </div>
+    <div class="tudo">
+        <div id="carouselExample" class="carousel slide carrossel-home">
+            <div class="carousel-inner">
+                <div v-for="(filme, index) in filmesCarrossel" :key="filme.id" class="carousel-item" :class="{ active: index === 0 }">
+                    <img :src="filme.carrossel" class="d-block w-100" :alt="filme.titulo">
+                    <div class="conteudo-slide">
+                        <div class="informacoes">
+                            <h2>{{ filme.titulo }}</h2>
+                            <p>{{ filme.sinopse }}</p>
+                        </div>
 
-                    <div class="botoes">
-                        <button class="avaliacao"><img :src="rate" alt="">Rate Combustion</button>
-                        <button class="burnlist"><img :src="burnlist" alt="">Burn List</button>
+                        <div class="botoes">
+                            <button class="avaliacao"><img :src="rate" alt="">Rate Combustion</button>
+                            <button class="burnlist"><img :src="burnlist" alt="">Burn List</button>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <button class="carousel-control-prev" type="button"
+                data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+
+            <button class="carousel-control-next" type="button"
+                data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
         </div>
 
-        <button class="carousel-control-prev" type="button"
-            data-bs-target="#carouselExample" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Anterior</span>
-        </button>
-
-        <button class="carousel-control-next" type="button"
-            data-bs-target="#carouselExample" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Próximo</span>
-        </button>
-    </div>
-
-    <section class="filmes">
-        <h2>Trending Heats</h2>
-        <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
-        <div class="heats">
-            <div v-for="(filme) in filmesHeats" :key="filme.id">
-                <img :src="filme.poster">
-                <div>
-                    <h3>{{ filme.titulo }}</h3>
-                    <p>{{ filme.ano }} - {{ filme.diretor }}</p>
-                    <p class="genero">{{ filme.genero }}</p>
-                </div> 
-            </div>            
-        </div>
-    </section>
-
-    <section class="opinioes">
-        <section class="hottakes">
-            <h2>Hot Takes</h2>
+        <section class="filmes">
+            <h2>Trending Heats</h2>
             <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
-
-            <div>
-                <div class="perfil">
-                    <img :src="perfil" alt="">
+            <div class="heats">
+                <div v-for="(filme) in filmesHeats" :key="filme.id">
+                    <img :src="filme.poster">
                     <div>
-                        <p class="nome">Matheus M.</p>
-                        <p>Reviewed <a href="">Star Wars</a></p>
-                    </div>
-                    <div class="valorheat">
-                        <p><img :src="valorheat">98% Heat</p>
-                    </div>
-                </div>
-
-                <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
-            </div>
-            <div>
-                <div class="perfil">
-                    <img :src="perfil" alt="">
-                    <div>
-                        <p class="nome">Matheus M.</p>
-                        <p>Reviewed <a href="">Star Wars</a></p>
-                    </div>
-                    <div class="valorheat">
-                        <p><img :src="valorheat">98% Heat</p>
-                    </div>
-                </div>
-
-                <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
+                        <h3>{{ filme.titulo }}</h3>
+                        <p>{{ filme.ano }} - {{ filme.diretor }}</p>
+                        <p class="genero">{{ filme.genero }}</p>
+                    </div> 
+                </div>            
             </div>
         </section>
 
-        <section class="recopinioes">
-            <div class="infoopn">
-                <h2>Recent Opinions</h2>
-                <p>Live Activity</p>
-            </div>
-            
+        <section class="opinioes">
+            <section class="hottakes">
+                <h2>Hot Takes</h2>
+                <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+
+                <div>
+                    <div class="perfil">
+                        <img :src="perfil" alt="">
+                        <div>
+                            <p class="nome">Matheus M.</p>
+                            <p>Reviewed <a href="">Star Wars</a></p>
+                        </div>
+                        <div class="valorheat">
+                            <p><img :src="valorheat">98% Heat</p>
+                        </div>
+                    </div>
+
+                    <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
+                </div>
+                <div>
+                    <div class="perfil">
+                        <img :src="perfil" alt="">
+                        <div>
+                            <p class="nome">Matheus M.</p>
+                            <p>Reviewed <a href="">Star Wars</a></p>
+                        </div>
+                        <div class="valorheat">
+                            <p><img :src="valorheat">98% Heat</p>
+                        </div>
+                    </div>
+
+                    <p>"Not just a film about catastrophe, but cinema as a chain reaction. The ticking score by Göransson turns the Trinity test into the tensest sequence of the 21st century. Unflinching, incandescent mastery."</p>
+                </div>
+            </section>
+
+            <section class="recopinioes">
+                <div class="infoopn">
+                    <h2>Recent Opinions</h2>
+                    <p>Live Activity</p>
+                </div>
+                
+
+                <div>
+                    <div class="caixaopn">
+                        <img :src="poster">
+                        <div>
+                            <h3>The Zone of Interest</h3>
+                            <p>Rated by <a href="">@Egito</a></p>
+                            <p>12mins ago</p>
+                        </div>
+                        <div class="combustion">
+                            <p class="nota">88%</p>
+                            <p>COMBUSTION</p>
+                        </div>
+                    </div>
+                    <div class="caixaopn">
+                        <img :src="poster">
+                        <div>
+                            <h3>The Zone of Interest</h3>
+                            <p>Rated by <a href="">@Egito</a></p>
+                            <p>12mins ago</p>
+                        </div>
+                        <div class="combustion">
+                            <p class="nota">88%</p>
+                            <p>COMBUSTION</p>
+                        </div>
+                    </div>
+                    <div class="caixaopn">
+                        <img :src="poster">
+                        <div>
+                            <h3>The Zone of Interest</h3>
+                            <p>Rated by <a href="">@Egito</a></p>
+                            <p>12mins ago</p>
+                        </div>
+                        <div class="combustion">
+                            <p class="nota">88%</p>
+                            <p>COMBUSTION</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="colecoes">
+            <h2>Curated Collections</h2>
+            <p>Handpicked cinema rosters assembled by critics and guest directors.</p>
 
             <div>
-                <div class="caixaopn">
-                    <img :src="poster">
-                    <div>
-                        <h3>The Zone of Interest</h3>
-                        <p>Rated by <a href="">@Egito</a></p>
-                        <p>12mins ago</p>
+                <div class="cardcolecao">       
+                    <div class="colecaoinfo">
+                        <p class="tipocolecao">DIRECTOR FOCUS</p>
+                        <p>12 Films</p>
                     </div>
-                    <div class="combustion">
-                        <p class="nota">88%</p>
-                        <p>COMBUSTION</p>
+                    <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
+                    <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
+                    <div>
+                        <p>By <a href="">@Egito</a></p>
+                        <p class="notamedia">95% Avg Heat</p>
                     </div>
                 </div>
-                <div class="caixaopn">
-                    <img :src="poster">
-                    <div>
-                        <h3>The Zone of Interest</h3>
-                        <p>Rated by <a href="">@Egito</a></p>
-                        <p>12mins ago</p>
+                <div class="cardcolecao">       
+                    <div class="colecaoinfo">
+                        <p class="tipocolecao">DIRECTOR FOCUS</p>
+                        <p>12 Films</p>
                     </div>
-                    <div class="combustion">
-                        <p class="nota">88%</p>
-                        <p>COMBUSTION</p>
+                    <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
+                    <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
+                    <div>
+                        <p>By <a href="">@Egito</a></p>
+                        <p class="notamedia">95% Avg Heat</p>
                     </div>
                 </div>
-                <div class="caixaopn">
-                    <img :src="poster">
-                    <div>
-                        <h3>The Zone of Interest</h3>
-                        <p>Rated by <a href="">@Egito</a></p>
-                        <p>12mins ago</p>
+                <div class="cardcolecao">       
+                    <div class="colecaoinfo">
+                        <p class="tipocolecao">DIRECTOR FOCUS</p>
+                        <p>12 Films</p>
                     </div>
-                    <div class="combustion">
-                        <p class="nota">88%</p>
-                        <p>COMBUSTION</p>
+                    <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
+                    <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
+                    <div>
+                        <p>By <a href="">@Egito</a></p>
+                        <p class="notamedia">95% Avg Heat</p>
                     </div>
                 </div>
             </div>
         </section>
-    </section>
-
-    <section class="colecoes">
-        <h2>Curated Collections</h2>
-        <p>Handpicked cinema rosters assembled by critics and guest directors.</p>
-
-        <div>
-            <div class="colecaoinfo">
-                <p class="tipocolecao">DIRECTOR FOCUS</p>
-                <p>12 Films</p>
-            </div>
-            <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
-            <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
-            <div>
-                <p>By <a href="">@Egito</a></p>
-                <p class="notamedia">95% Avg Heat</p>
-            </div>
-            <div class="colecaoinfo">
-                <p class="tipocolecao">DIRECTOR FOCUS</p>
-                <p>12 Films</p>
-            </div>
-            <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
-            <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
-            <div>
-                <p>By <a href="">@Egito</a></p>
-                <p class="notamedia">95% Avg Heat</p>
-            </div>
-            <div class="colecaoinfo">
-                <p class="tipocolecao">DIRECTOR FOCUS</p>
-                <p>12 Films</p>
-            </div>
-            <h3>The Architeeture of Dread: Villeneuve Chronology</h3>
-            <p>From incendies to Arrakis tracking existential scale and precise spatial sound.</p>
-            <div>
-                <p>By <a href="">@Egito</a></p>
-                <p class="notamedia">95% Avg Heat</p>
-            </div>
-        </div>
-    </section>
+    </div>
 </template>
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
+.tudo {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    border: 2px solid #332C2C;
+    border-radius: 5px;
+    padding: 0 10px;
+}
 .carousel {
     max-width: 1152px;
     max-height: 560px;
@@ -422,6 +438,10 @@ p.nota {
     font-size: 13px;
     color: #8E8885;
 }
+.colecoes > div {
+    display: flex;
+    gap: 15px;
+}
 .colecoes h2 {
     font-family: "Playfair Display";
     color: white;
@@ -430,7 +450,12 @@ p.nota {
     font-family: "Raleway";
     color: #8E8885;
 }
-.colecoes > div {
+.colecoes > p {
+    border-bottom: 1px solid #8E8885;
+    padding-bottom: 10px;
+    width: 1150px;
+}
+.colecoes .cardcolecao {
     padding: 11px;
     background-color: #252020;
     width: 373px;
@@ -454,7 +479,7 @@ div.colecaoinfo p {
 .colecoes > div > p {
     font-size: 13px;
 }
-.colecoes div div {
+.colecoes div div div {
     display: flex;
     justify-content: space-between;
 }
