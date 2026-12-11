@@ -26,11 +26,11 @@
             <ul>
                 <li>
                     <img :src="home" alt="">
-                    <a href="">Home</a>
+                    <RouterLink to="/">Home</RouterLink>
                 </li>
                 <li>
                     <img :src="discover" alt="">
-                    <a href="">Discover</a>
+                    <RouterLink to="/discover">Discover</RouterLink>
                 </li>
                 <li>
                     <img :src="diary" alt="">
@@ -57,10 +57,6 @@ header {
     width: 100%;
     min-width: 0;
 }
-form {
-    width: 100%;
-    box-sizing: border-box;
-}
 div {
     display: flex;
     align-items: center;
@@ -75,11 +71,14 @@ div img {
     width: 38px;
 }
 form {
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     border: 1px solid #332C2C;
     border-radius: 4px;
     padding: 8px;
+    margin: 8px 0;
 }
 form img {
     width: 20px;

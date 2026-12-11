@@ -5,6 +5,7 @@ import rate from '../assets/icons/ratecomb.svg'
 import perfil from '../assets/icons/perfil.png'
 import valorheat from '../assets/icons/valorheat.svg'
 import poster from '../assets/posters/poster.png'
+import FilmeCard from '../components/FilmeCard.vue'
 
 const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
@@ -53,14 +54,7 @@ const filmesHeats = filmes.filter(filme =>
             <h2>Trending Heats</h2>
             <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
             <div class="heats">
-                <div v-for="(filme) in filmesHeats" :key="filme.id">
-                    <img :src="filme.poster">
-                    <div>
-                        <h3>{{ filme.titulo }}</h3>
-                        <p>{{ filme.ano }} - {{ filme.diretor }}</p>
-                        <p class="genero">{{ filme.genero }}</p>
-                    </div> 
-                </div>            
+                <FilmeCard v-for="filme in filmesHeats" :key="filme.id" :filme="filme" />
             </div>
         </section>
 
@@ -298,29 +292,6 @@ section h2 {
     border-radius: 8px;
     flex: 1;
     min-width: 0;
-}
-.filmes img {
-    border-radius: 8px;
-    width: 100%;
-    max-width: 259px;
-    max-height: 392px;
-    object-fit: cover;
-}
-.filmes div div div {
-    padding: 10px;
-}
-.filmes h3 {
-    font-family: "Archivo Black";
-    font-size: 15px;
-    color: white;
-}
-.filmes div p {
-    font-family: "Manrope";
-    font-size: 13px;
-    color: #FFD0B0;
-}
-.genero {
-    font-family: "IBM Plex Mono";
 }
 .opinioes {
     display: flex;
