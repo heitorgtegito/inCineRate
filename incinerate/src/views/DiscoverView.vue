@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { filmes } from '../data/filmesData'
 import FilmeCard from '../components/FilmeCard.vue'
+import seta from '../assets/icons/Setinha.svg'
 
 const mostrarMaisDrama = ref(false)
 const mostrarMaisFantasy = ref(false)
@@ -20,8 +21,15 @@ const mostrarMaisFantasy = ref(false)
         </section>
 
         <section class="categoria">
-            <h2>Drama</h2>
-            <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+            <div class="infocateg">
+                <div>
+                    <h2>Drama</h2>
+                    <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+                </div>
+                <div>
+                    <p>Sorted by <button>Popularity <img :src="seta" alt=""></button></p>
+                </div>
+            </div>
 
             <div class="filmes">
                 <template v-for="repeticao in (mostrarMaisDrama ? 3 : 1)" :key="repeticao">
@@ -29,14 +37,21 @@ const mostrarMaisFantasy = ref(false)
                 </template>
             </div>
 
-            <button @click="mostrarMaisDrama = !mostrarMaisDrama">
+            <button class="maisfilmes" @click="mostrarMaisDrama = !mostrarMaisDrama">
                 {{ mostrarMaisDrama ? 'Ver menos' : 'Ver mais' }}
             </button>
         </section>
 
         <section class="categoria">
-            <h2>Fantasy</h2>
-            <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+            <div class="infocateg">
+                <div>
+                    <h2>Fantasy</h2>
+                    <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+                </div>
+                <div>
+                    <p>Sorted by <button>Popularity <img :src="seta" alt=""></button></p>
+                </div>
+            </div>
 
             <div class="filmes">
                 <template v-for="repeticao in (mostrarMaisFantasy ? 3 : 1)" :key="repeticao">
@@ -44,7 +59,7 @@ const mostrarMaisFantasy = ref(false)
                 </template>
             </div>
 
-            <button @click="mostrarMaisFantasy = !mostrarMaisFantasy">
+            <button class="maisfilmes" @click="mostrarMaisFantasy = !mostrarMaisFantasy">
                 {{ mostrarMaisFantasy ? 'Ver menos' : 'Ver mais' }}
             </button>
         </section>
@@ -58,41 +73,35 @@ const mostrarMaisFantasy = ref(false)
     box-sizing: border-box;
     padding: 20px;
 }
-
 .discover section {
     width: 100%;
     margin-bottom: 40px;
 }
-
 .discover h2 {
     font-family: "Space Grotesk";
     font-size: 20px;
     color: white;
     margin-bottom: 5px;
 }
-
 .infoheat {
     font-family: "Manrope";
     font-size: 12px;
     color: #8E8885;
     margin-bottom: 20px;
 }
-
 .filmes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
     width: 100%;
 }
-
 .filmes > div {
     background-color: #252020;
     border-radius: 8px;
     min-width: 0;
     overflow: hidden;
 }
-
-button {
+button.maisfilmes {
     display: block;
     margin: 24px auto 0;
     padding: 9px 24px;
@@ -104,8 +113,7 @@ button {
     font-size: 13px;
     cursor: pointer;
 }
-
-button:hover {
+button.maisfilmes:hover {
     background-color: #332C2C;
 }
 </style>

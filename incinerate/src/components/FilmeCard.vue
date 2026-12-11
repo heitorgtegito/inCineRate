@@ -21,7 +21,6 @@ defineProps<{
 .poster {
     border-radius: 8px;
     width: 100%;
-    max-width: 259px;
     max-height: 392px;
     object-fit: cover;
 }
