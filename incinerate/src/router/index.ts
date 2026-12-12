@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import DiscoverView from '../views/DiscoverView.vue'
+import PlaylistsView from '../views/PlaylistsView.vue'
 import DiaryView from '../views/DiaryView.vue'
 
 const router = createRouter({
@@ -15,6 +16,11 @@ const router = createRouter({
             path: '/discover',
             name: 'discover',
             component: DiscoverView
+        },
+        {
+            path: '/playlists',
+            name: 'playlists',
+            component: PlaylistsView
         },
         {
             path: '/diary',
