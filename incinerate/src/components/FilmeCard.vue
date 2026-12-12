@@ -19,13 +19,16 @@ defineProps<{
 
 <style scoped>
 .poster {
+    display: block;
     border-radius: 8px;
     width: 100%;
-    max-height: 392px;
+    aspect-ratio: 259 / 392;
     object-fit: cover;
 }
+
 .info {
     padding: 10px;
+    box-sizing: border-box;
 }
 .info h3 {
     font-family: "Archivo Black";

@@ -12,8 +12,12 @@ const mostrarMaisFantasy = ref(false)
     <div class="discover">
 
         <section class="recomendados">
-            <h2>Recomendados</h2>
-            <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+            <div class="infocateg">
+                <div>
+                    <h2>Recomendados</h2>
+                    <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
+                </div>
+            </div>
 
             <div class="filmes">
                 <FilmeCard v-for="filme in filmes.slice(0, 4)" :key="filme.id" :filme="filme" />
@@ -26,7 +30,7 @@ const mostrarMaisFantasy = ref(false)
                     <h2>Drama</h2>
                     <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
                 </div>
-                <div>
+                <div class="sort">
                     <p>Sorted by <button>Popularity <img :src="seta" alt=""></button></p>
                 </div>
             </div>
@@ -48,7 +52,7 @@ const mostrarMaisFantasy = ref(false)
                     <h2>Fantasy</h2>
                     <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
                 </div>
-                <div>
+                <div class="sort">
                     <p>Sorted by <button>Popularity <img :src="seta" alt=""></button></p>
                 </div>
             </div>
@@ -69,38 +73,76 @@ const mostrarMaisFantasy = ref(false)
 
 <style scoped>
 .discover {
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
-    padding: 20px;
+    border: 2px solid #332C2C;
+    border-radius: 5px;
+    padding: 0 10px;
 }
+
 .discover section {
     width: 100%;
-    margin-bottom: 40px;
+    padding: 52px 8px;
+    box-sizing: border-box;
 }
+
 .discover h2 {
     font-family: "Space Grotesk";
-    font-size: 20px;
+    font-size: 24px;
     color: white;
     margin-bottom: 5px;
 }
-.infoheat {
+
+p.infoheat {
     font-family: "Manrope";
-    font-size: 12px;
+    font-size: 15px;
     color: #8E8885;
+    margin-bottom: 10px;
+}
+
+.infocateg {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid #8E8885;
     margin-bottom: 20px;
 }
+.sort p {
+    font-family: "Spline Sans Mono";
+    font-size: 13px;
+    color: #8E8885;
+    margin: 0 0 20px;
+}
+
+.sort p button {
+    background: none;
+    border: none;
+    font-family: "Spline Sans Mono";
+    font-size: 13px;
+    color: #FF572E;
+}
+
+.sort p button:hover {
+    color: #C94324;
+}
+
 .filmes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    gap: 32px;
     width: 100%;
 }
+
 .filmes > div {
     background-color: #252020;
     border-radius: 8px;
     min-width: 0;
     overflow: hidden;
 }
+
 button.maisfilmes {
     display: block;
     margin: 24px auto 0;
@@ -113,6 +155,7 @@ button.maisfilmes {
     font-size: 13px;
     cursor: pointer;
 }
+
 button.maisfilmes:hover {
     background-color: #332C2C;
 }
