@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { Settings, User } from '@lucide/vue';
 import { Twitter, Instagram } from '@iconoir/vue';
+import profile from './ProfileModal.vue'
+const perfilAberto = ref(false)
+function abrirPerfil() {
+    perfilAberto.value = true
+}
+
+function fecharPerfil() {
+    perfilAberto.value = false
+}
 </script>
 
 <template>
