@@ -1,30 +1,29 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia';
 import { Settings, User } from '@lucide/vue';
 import { Twitter, Instagram } from '@iconoir/vue';
-import profile from './ProfileModal.vue'
-const perfilAberto = ref(false)
-function abrirPerfil() {
-    perfilAberto.value = true
-}
+import { useProfileStore } from '../stores/useProfileStore';
 
-function fecharPerfil() {
-    perfilAberto.value = false
-}
+const profileStore = useProfileStore();
+const { perfil } = storeToRefs(profileStore);
 </script>
 
 <template>
     <footer>
-        <div class="perfil">
+        <div class="profile">
             <div class="infos">
-                <div><User :stroke-width="1.75" class="icon user-icon"/></div>
+                <div class="avatar-box">
+                    <img v-if="perfil.fotoPerfil" :src="perfil.fotoPerfil" alt="Foto de perfil" class="avatar-img" />
+                    <User v-else :stroke-width="1.75" class="icon user-icon"/>
+                </div>
                 <div>
-                    <p class="nome">Matheus M.</p>
-                    <p class="usr">@boy_duro</p>
+                    <p class="nome">{{ perfil.nomeUsuario || 'Usuário' }}</p>
+                    <p class="usr">{{ perfil.pais || '@boy_duro' }}</p>
                 </div>
             </div>
-            <div class="config">
+            <button type="button" class="config" title="Configurações do perfil" @click="profileStore.abrirPerfil()">
                 <Settings :stroke-width="2.25" class="icon"/>
-            </div>
+            </button>
         </div>
 
         <div class="direitos">
@@ -83,30 +82,49 @@ p {
     font-family: "Spline Sans Mono";
     font-size: 12px;
 }
-.perfil {
+.profile {
     display: flex;
     justify-content: space-between;
     border-top: 1px solid #332C2C;
     padding-top: 12px;
 }
-.perfil div {
+.profile div {
     gap: 12px;
 }
-.perfil div div {
+.profile div div {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     color: #8E8885;
 }
-.perfil div img {
+.profile div img {
     border-radius: 50%;
     width: 36px;
     height: 36px;
 }
-.perfil div .config {
-    width: 20px;
-    height: 20px;
+.profile .config {
+    width: 28px;
+    height: 28px;
     margin-left: auto;
+    background: none;
+    border: none;
+    color: #8E8885;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 6px;
+}
+.profile .config:hover {
+    color: #fff;
+    background-color: #332C2C;
+}
+.avatar-img {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
 }
 .nome {
     color: white;

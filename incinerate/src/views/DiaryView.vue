@@ -3,11 +3,13 @@ import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { filmes } from '../data/filmesData'
 import { useDiaryStore } from '../stores/useDiaryStore'
+import { useProfileStore } from '../stores/useProfileStore'
 import type { FilmeVisto } from '../types/filmesvistos'
 import { ChevronRight, ChevronLeft, Plus, Trash2, X } from '@lucide/vue'
 
 const diaryStore = useDiaryStore()
-const { filmesVistos, anotacoes } = storeToRefs(diaryStore)
+const profileStore = useProfileStore()
+const { filmesVistos, anotacoes, totalFilmesVistos, ultimoFilmeVisto } = storeToRefs(diaryStore)
 
 const filmesPorId = new Map(filmes.map((filme) => [filme.id, filme.titulo]))
 
@@ -155,28 +157,35 @@ function selecionarDia(dia: number) {
         <div class="metricas">
             <div class="metrica_esquerda">
                 <div class="titulo">
-
+                    Filmes vistos
                 </div>
                 <div class="descricao">
-
+                    {{ totalFilmesVistos }}
                 </div>
                 <div class="rodape">
-
+                    Total registrado no diário
                 </div>
             </div>
             <div class="metrica_direita">
                 <div class="titulo">
-                    
+                    Último filme visto
                 </div>
                 <div class="descricao">
-    
+                    {{ ultimoFilmeVisto ? ultimoFilmeVisto.filme.titulo : 'Nenhum filme ainda' }}
                 </div>
                 <div class="rodape">
-    
+                    <template v-if="ultimoFilmeVisto">
+                        Visto em {{ ultimoFilmeVisto.registro.data.split('-').reverse().join('/') }}
+                    </template>
+                    <template v-else>
+                        Adicione um filme no calendário abaixo
+                    </template>
                 </div>
             </div>
             <div class="visualizar_perfil">
-                <RouterLink to="/perfil">Visualizar Perfil</RouterLink>
+                <button type="button" class="btn-visualizar-perfil" @click="profileStore.abrirPerfil()">
+                    Visualizar Perfil
+                </button>
             </div>
         </div>
         <div class="conteudo">
@@ -288,9 +297,54 @@ function selecionarDia(dia: number) {
 <style scoped>
 .metricas {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 2vw;
+    padding: 20px;
+    border-radius: 12px;
     background-color: #252020;
     border: 2px solid #332C2C;
+    color: #fff;
+}
+
+.metrica_esquerda,
+.metrica_direita {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metricas .titulo {
+    font-size: 13px;
+    color: #8E8885;
+}
+
+.metricas .descricao {
+    font-size: 22px;
+    font-weight: 700;
+    color: #FF572E;
+}
+
+.metricas .rodape {
+    font-size: 12px;
+    color: #8E8885;
+}
+
+.btn-visualizar-perfil {
+    background-color: #FF572E;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-visualizar-perfil:hover {
+    opacity: 0.9;
 }
 
 .calendar {

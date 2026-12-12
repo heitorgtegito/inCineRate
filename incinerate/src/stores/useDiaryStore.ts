@@ -1,6 +1,13 @@
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { filmes } from '../data/filmesData'
+import type { Filme } from '../types/filmes'
 import type { FilmeVisto } from '../types/filmesvistos'
+
+export interface FilmeVistoDetalhado {
+    registro: FilmeVisto
+    filme: Filme
+}
 
 export const useDiaryStore = defineStore('diary', () => {
     const FILMES_VISTOS_KEY = 'incinerate_filmes_vistos'
@@ -47,6 +54,38 @@ export const useDiaryStore = defineStore('diary', () => {
         localStorage.setItem(ANOTACOES_KEY, texto)
     }
 
+    const filmesPorId = new Map(filmes.map((filme) => [filme.id, filme]))
+
+    const filmesVistosOrdenados = computed(() => {
+        return [...filmesVistos.value].sort((a, b) => {
+            const cmpData = a.data.localeCompare(b.data)
+            if (cmpData !== 0) return cmpData
+
+            const cmpHorario = (a.horario || '00:00').localeCompare(b.horario || '00:00')
+            if (cmpHorario !== 0) return cmpHorario
+
+            return a.id - b.id
+        })
+    })
+
+    const totalFilmesVistos = computed(() => filmesVistos.value.length)
+
+    const detalharRegistro = (registro?: FilmeVisto): FilmeVistoDetalhado | null => {
+        if (!registro) return null
+        const filme = filmesPorId.get(registro.id_filme)
+        if (!filme) return null
+        return { registro, filme }
+    }
+
+    const primeiroFilmeVisto = computed<FilmeVistoDetalhado | null>(() =>
+        detalharRegistro(filmesVistosOrdenados.value[0])
+    )
+
+    const ultimoFilmeVisto = computed<FilmeVistoDetalhado | null>(() => {
+        const lista = filmesVistosOrdenados.value
+        return detalharRegistro(lista[lista.length - 1])
+    })
+
     watch(
         filmesVistos,
         (novosFilmes) => {
@@ -58,6 +97,9 @@ export const useDiaryStore = defineStore('diary', () => {
     return {
         filmesVistos,
         anotacoes,
+        totalFilmesVistos,
+        primeiroFilmeVisto,
+        ultimoFilmeVisto,
         adicionarFilmeVisto,
         removerFilmeVisto,
         salvarAnotacoes
