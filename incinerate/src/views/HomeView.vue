@@ -5,7 +5,9 @@ import rate from '../assets/icons/ratecomb.svg'
 import perfil from '../assets/icons/perfil.png'
 import valorheat from '../assets/icons/valorheat.svg'
 import poster from '../assets/posters/poster.png'
+import jaburnlist from '../assets/icons/listjaadd.svg'
 import FilmeCard from '../components/FilmeCard.vue'
+import { useBurnListStore } from '@/stores/useBurnListStore'
 
 const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
@@ -15,6 +17,7 @@ const idsHeats = [1, 2, 3, 4]
 const filmesHeats = filmes.filter(filme =>
     idsHeats.includes(filme.id)
 )
+const burnListStore = useBurnListStore()
 </script>
 
 <template>
@@ -31,7 +34,12 @@ const filmesHeats = filmes.filter(filme =>
 
                         <div class="botoes">
                             <button class="avaliacao"><img :src="rate" alt="">Rate Combustion</button>
-                            <button class="burnlist"><img :src="burnlist" alt="">Burn List</button>
+                            <button class="burnlist" @click="burnListStore.estaNaBurnlist(filme.id) ? burnListStore.removerFilme(filme.id) : burnListStore.adicionarFilme(filme.id)">
+                                <img v-if="burnListStore.estaNaBurnlist(filme.id)" :src="jaburnlist" alt="">
+                                <img v-else :src="burnlist" alt="">
+                                <span v-if="burnListStore.estaNaBurnlist(filme.id)">Já está na Burn List</span>
+                                <span v-else>Burn List</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -247,8 +255,8 @@ const filmesHeats = filmes.filter(filme =>
     border: solid 1px #332C2C;
     border-radius: 20px;
     padding: 15px;
-    width: 20%;
-    max-width: 230px;
+    width: 25%;
+    max-width: 260px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -258,18 +266,24 @@ const filmesHeats = filmes.filter(filme =>
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 4px;
     width: 100%;
     min-height: 40px;
     padding: 5px;
     border-radius: 6px;
     font-family: "Raleway";
     font-size: 12px;
+    transition: transform 0.2s ease;
+}
+.botoes button:hover {
+    transform: scale(1.02);
+    margin: 2px 0;
 }
 .botoes button img {
     width: 20px;
     height: 20px;
     object-fit: contain;
-    margin: 4px;
+    margin: 0;
 }
 .avaliacao {
     font-weight: bold;

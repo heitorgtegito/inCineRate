@@ -126,7 +126,7 @@ p.infoheat {
 }
 
 .sort p button:hover {
-    color: #C94324;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(72%) saturate(1900%) hue-rotate(347deg) brightness(85%) contrast(95%);
 }
 
 .filmes {

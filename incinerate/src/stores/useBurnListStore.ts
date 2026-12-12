@@ -27,7 +27,7 @@ export const useBurnListStore = defineStore('burnList', () => {
         burnList.value = burnList.value.filter(filmeId => filmeId !== id)
     }
 
-    const estaNaBurnList = (id: number) => {
+    const estaNaBurnlist = (id: number) => {
         return burnList.value.includes(id)
     }
 
@@ -42,6 +42,6 @@ export const useBurnListStore = defineStore('burnList', () => {
         burnList,
         adicionarFilme,
         removerFilme,
-        estaNaBurnList
+        estaNaBurnlist
     }
 })

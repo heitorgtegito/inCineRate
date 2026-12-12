@@ -7,4 +7,5 @@ export interface Filme {
     sinopse: string
     poster: string
     carrossel: string
+    aprovacao: string
 }
