@@ -1,19 +1,21 @@
 <script setup lang="ts">
-import perfil from '../assets/icons/perfil.png'
-import config from '../assets/icons/config.svg'
-import insta from '../assets/icons/insta.svg'
-import twitter from '../assets/icons/twitter.svg'
+import { Settings, User } from '@lucide/vue';
+import { Twitter, Instagram } from '@iconoir/vue';
 </script>
 
 <template>
     <footer>
         <div class="perfil">
-            <img :src="perfil" alt="Foto de perfil">
-            <div>
-                <p class="nome">Matheus M.</p>
-                <p class="usr">@boy_duro</p>
+            <div class="infos">
+                <div><User :stroke-width="1.75" class="icon user-icon"/></div>
+                <div>
+                    <p class="nome">Matheus M.</p>
+                    <p class="usr">@boy_duro</p>
+                </div>
             </div>
-            <img class="config" :src="config" alt="Configurações">
+            <div class="config">
+                <Settings :stroke-width="2.25" class="icon"/>
+            </div>
         </div>
 
         <div class="direitos">
@@ -22,8 +24,8 @@ import twitter from '../assets/icons/twitter.svg'
         </div>
 
         <div class="redes">
-            <a src=""><img :src="insta" alt=""></a>
-            <a src=""><img :src="twitter" alt=""></a>
+            <a src=""><div><Instagram :stroke-width="1.75" class="icon"/></div></a>
+            <a src=""><div><Twitter :stroke-width="1.75" class="icon"/></div></a>
         </div>
     </footer>
 </template>
@@ -36,6 +38,30 @@ footer {
     gap: 24px;
     margin-top: auto;
     width: 100%;
+    color:#8E8885;
+}
+div:has(> .icon):not(.config) {
+    height: fit-content;
+    width: fit-content;
+    padding: 4px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #8e888586;
+    border-radius: 100%;
+}
+.config .icon {
+    width: 1.3vw;
+    height: 1.3vw;
+}
+.icon {
+    width: 1vw;
+    height: 1vw;
+}
+.user-icon{
+    width: 1.3vw;
+    height: 1.3vw;
 }
 div {
     display: flex;
@@ -49,22 +75,26 @@ p {
     font-size: 12px;
 }
 .perfil {
-    gap: 12px;
+    display: flex;
+    justify-content: space-between;
     border-top: 1px solid #332C2C;
     padding-top: 12px;
 }
 .perfil div {
+    gap: 12px;
+}
+.perfil div div {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     color: #8E8885;
 }
-.perfil img {
+.perfil div img {
     border-radius: 50%;
     width: 36px;
     height: 36px;
 }
-.perfil .config {
+.perfil div .config {
     width: 20px;
     height: 20px;
     margin-left: auto;

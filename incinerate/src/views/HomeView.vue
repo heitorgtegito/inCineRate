@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { filmes } from '../data/filmesData'
-import burnlist from '../assets/icons/listadd.svg'
-import rate from '../assets/icons/ratecomb.svg'
+import { Flame, BookmarkPlus } from '@lucide/vue'
 import perfil from '../assets/icons/perfil.png'
-import valorheat from '../assets/icons/valorheat.svg'
 import poster from '../assets/posters/poster.png'
 import FilmeCard from '../components/FilmeCard.vue'
 
@@ -30,8 +28,8 @@ const filmesHeats = filmes.filter(filme =>
                         </div>
 
                         <div class="botoes">
-                            <button class="avaliacao"><img :src="rate" alt="">Rate Combustion</button>
-                            <button class="burnlist"><img :src="burnlist" alt="">Burn List</button>
+                            <button class="avaliacao"><Flame :size="20" :strokeWidth="2.5" />Rate Combustion</button>
+                            <button class="burnlist"><BookmarkPlus :size="20" :strokeWidth="1.75" />Burn List</button>
                         </div>
                     </div>
                 </div>
@@ -71,7 +69,7 @@ const filmesHeats = filmes.filter(filme =>
                             <p>Reviewed <a href="">Star Wars</a></p>
                         </div>
                         <div class="valorheat">
-                            <p><img :src="valorheat">98% Heat</p>
+                            <p><Flame :size="12" :strokeWidth="2.5" color="#FF572E" />98% Heat</p>
                         </div>
                     </div>
 
@@ -85,7 +83,7 @@ const filmesHeats = filmes.filter(filme =>
                             <p>Reviewed <a href="">Star Wars</a></p>
                         </div>
                         <div class="valorheat">
-                            <p><img :src="valorheat">98% Heat</p>
+                            <p><Flame :size="12" :strokeWidth="2.5" color="#FF572E" />98% Heat</p>
                         </div>
                     </div>
 
@@ -198,7 +196,6 @@ const filmesHeats = filmes.filter(filme =>
     box-sizing: border-box;
     border: 2px solid #332C2C;
     border-radius: 5px;
-    padding: 0 10px;
 }
 .carousel {
     width: 100%;
@@ -259,11 +256,12 @@ const filmesHeats = filmes.filter(filme =>
     align-items: center;
     justify-content: center;
     width: 100%;
+    gap: 4px;
     min-height: 40px;
     padding: 5px;
     border-radius: 6px;
     font-family: "Raleway";
-    font-size: 12px;
+    font-size: 14px;
 }
 .botoes button img {
     width: 20px;
@@ -375,6 +373,9 @@ section h2 {
     border-radius: 6px;
 }
 .valorheat p {
+    display: flex;
+    gap: 2px;
+    align-items: center;
     margin-top: 4px;
     font-size: 11px;
     color: #FFD0B0;
