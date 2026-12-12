@@ -1,48 +1,36 @@
 <script setup lang="ts">
-    import notification from '../assets/icons/notification.svg'
-    import lupa from '../assets/icons/lupa.svg'
-    import dado from '../assets/icons/dado.svg'
-    import home from '../assets/icons/home.svg'
-    import discover from '../assets/icons/discover.svg'
-    import diary from '../assets/icons/diary.svg'
-    import burnlist from '../assets/icons/burnlist.svg'
-    import playlist from '../assets/icons/playlist.svg'
+    import { House, Search, Bell, Compass, CalendarDays, Bookmark, LayoutList, Dice6} from '@lucide/vue';
 </script>
 
 <template>
     <header>
         <div>
             <h1>InCineRate</h1>
-            <img :src="notification" alt="">
+            <div><Bell :stroke-width="2" class="icon bell"/></div>
         </div>
         <form>
-            <img :src="lupa" alt="">
+            <Search :stroke-width="1.75" class="icon"/>
             <input type="search" placeholder="Filmes muito legais aqui...">
             <button type="button">
-                <img :src="dado" alt="">
+                <Dice6 :stroke-width="2" class="icon"/>
             </button>
         </form>
         <nav>
             <ul>
                 <li>
-                    <img :src="home" alt="">
-                    <RouterLink to="/">Home</RouterLink>
+                    <RouterLink to="/"><House :stroke-width="1.75" class="icon"/>Home</RouterLink>
                 </li>
                 <li>
-                    <img :src="discover" alt="">
-                    <RouterLink to="/discover">Discover</RouterLink>
+                    <RouterLink to="/discover"><Compass :stroke-width="1.75" class="icon"/>Discover</RouterLink>
                 </li>
                 <li>
-                    <img :src="diary" alt="">
-                    <a href="">Diary</a>
+                    <RouterLink to="/diary"><CalendarDays :stroke-width="1.75" class="icon"/>Diary</RouterLink>
                 </li>
                 <li>
-                    <img :src="burnlist" alt="">
-                    <a href="">Burn List</a>
+                    <RouterLink to="/burnlist"><Bookmark :stroke-width="1.75" class="icon"/>Burn List</RouterLink>
                 </li>
                 <li>
-                    <img :src="playlist" alt="">
-                    <a href="">Playlists</a>
+                    <RouterLink to="/playlists"><LayoutList :stroke-width="1.75" class="icon"/>Playlists</RouterLink>
                 </li>
             </ul>
         </nav>
@@ -56,6 +44,29 @@ header {
     flex-direction: column;
     width: 100%;
     min-width: 0;
+    color: #8E8885;
+}
+div:has(> .icon) {
+    height: fit-content;
+    width: fit-content;
+    padding: 4px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #8e888586;
+    border-radius: 100%;
+}
+.icon {
+    width: 1vw;
+    height: 1vw;
+}
+div:has(> .bell) {
+    margin-right: 8px;
+}
+.bell {
+    width: 1.1vw;
+    height: 1.1vw;
 }
 div {
     display: flex;
@@ -79,6 +90,7 @@ form {
     border-radius: 4px;
     padding: 8px;
     margin: 8px 0;
+    gap: 2%;
 }
 form img {
     width: 20px;
@@ -92,12 +104,12 @@ input {
     border: none;
     outline: none;
     color: white;
-    text-align: center;
 }
 input::placeholder {
     color: #8E8885;
 }
 button {
+    color: #8E8885; 
     background: transparent;
     border: none;
     cursor: pointer;
@@ -112,16 +124,20 @@ ul {
     flex-direction: column;
     gap: 8px;
 }
-li {
+li a{
     display: flex;
+    margin-left: 0.5vw;
     align-items: center;
     gap: 10px;
-    padding: 6px;
+    padding: 8px 12px;
     background-color: #332C2C;
     border-radius: 4px;
 }
-li a{
-    flex: 1;
+li a.router-link-active.router-link-exact-active {
+    margin-left: 0;
+    padding: 12px;
+    border-left: 4px solid #FF572E;
+    color: #FF572E;
 }
 nav a {
     font-family: "Manrope";

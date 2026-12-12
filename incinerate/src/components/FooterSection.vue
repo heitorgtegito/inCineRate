@@ -1,19 +1,29 @@
 <script setup lang="ts">
-import perfil from '../assets/icons/perfil.png'
-import config from '../assets/icons/config.svg'
-import insta from '../assets/icons/insta.svg'
-import twitter from '../assets/icons/twitter.svg'
+import { storeToRefs } from 'pinia';
+import { Settings, User } from '@lucide/vue';
+import { Twitter, Instagram } from '@iconoir/vue';
+import { useProfileStore } from '../stores/useProfileStore';
+
+const profileStore = useProfileStore();
+const { perfil } = storeToRefs(profileStore);
 </script>
 
 <template>
     <footer>
-        <div class="perfil">
-            <img :src="perfil" alt="Foto de perfil">
-            <div>
-                <p class="nome">Matheus M.</p>
-                <p class="usr">@boy_duro</p>
+        <div class="profile">
+            <div class="infos">
+                <div class="avatar-box">
+                    <img v-if="perfil.fotoPerfil" :src="perfil.fotoPerfil" alt="Foto de perfil" class="avatar-img" />
+                    <User v-else :stroke-width="1.75" class="icon user-icon"/>
+                </div>
+                <div>
+                    <p class="nome">{{ perfil.nomeUsuario || 'Usuário' }}</p>
+                    <p class="usr">{{ perfil.pais || '@boy_duro' }}</p>
+                </div>
             </div>
-            <img class="config" :src="config" alt="Configurações">
+            <button type="button" class="config" title="Configurações do perfil" @click="profileStore.abrirPerfil()">
+                <Settings :stroke-width="2.25" class="icon"/>
+            </button>
         </div>
 
         <div class="direitos">
@@ -22,8 +32,8 @@ import twitter from '../assets/icons/twitter.svg'
         </div>
 
         <div class="redes">
-            <a src=""><img :src="insta" alt=""></a>
-            <a src=""><img :src="twitter" alt=""></a>
+            <a src=""><div><Instagram :stroke-width="1.75" class="icon"/></div></a>
+            <a src=""><div><Twitter :stroke-width="1.75" class="icon"/></div></a>
         </div>
     </footer>
 </template>
@@ -36,6 +46,30 @@ footer {
     gap: 24px;
     margin-top: auto;
     width: 100%;
+    color:#8E8885;
+}
+div:has(> .icon):not(.config) {
+    height: fit-content;
+    width: fit-content;
+    padding: 4px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #8e888586;
+    border-radius: 100%;
+}
+.config .icon {
+    width: 1.3vw;
+    height: 1.3vw;
+}
+.icon {
+    width: 1vw;
+    height: 1vw;
+}
+.user-icon{
+    width: 1.3vw;
+    height: 1.3vw;
 }
 div {
     display: flex;
@@ -48,26 +82,49 @@ p {
     font-family: "Spline Sans Mono";
     font-size: 12px;
 }
-.perfil {
-    gap: 12px;
+.profile {
+    display: flex;
+    justify-content: space-between;
     border-top: 1px solid #332C2C;
     padding-top: 12px;
 }
-.perfil div {
+.profile div {
+    gap: 12px;
+}
+.profile div div {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     color: #8E8885;
 }
-.perfil img {
+.profile div img {
     border-radius: 50%;
     width: 36px;
     height: 36px;
 }
-.perfil .config {
-    width: 20px;
-    height: 20px;
+.profile .config {
+    width: 28px;
+    height: 28px;
     margin-left: auto;
+    background: none;
+    border: none;
+    color: #8E8885;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 6px;
+}
+.profile .config:hover {
+    color: #fff;
+    background-color: #332C2C;
+}
+.avatar-img {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
 }
 .nome {
     color: white;
