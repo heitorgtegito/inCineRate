@@ -11,3 +11,17 @@ Plataforma de avaliação de filmes, séries, desenhos, animes e muito mias, o i
 ![Pinia](https://img.shields.io/badge/Pinia-000000?style=for-the-badge&logo=pinia&logoColor=FFD859)
 ![CSS](https://img.shields.io/badge/CSS-000000?style=for-the-badge&logo=css&logoColor=06B6D4)
 ![Figma](https://img.shields.io/badge/Figma-000000?style=for-the-badge&logo=figma&logoColor=F24E1E)
+
+
+## Possíveis erros
+### 1. NPM não conseguindo ler o package.json
+Verifique se a pasta que você está tentando rodar o `npm run dev` é a pasta `inCineRate\incinerate`, se não for, entre na pasta `incinerate` e rode o `npm run dev`
+
+### 2. Vite dando erro
+Na pasta `incinerate` rode `npm install vite`
+
+### 3. Lucide dando erro
+Na pasta `incinerate` rode `npm install @lucide/vue`
+
+### 4. Iconoir dando erro
+Na pasta `incinerate` rode `npm install @iconoir/vue`
