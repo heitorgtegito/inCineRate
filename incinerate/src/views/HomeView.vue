@@ -5,6 +5,7 @@ import rate from '../assets/icons/ratecomb.svg'
 import perfil from '../assets/icons/perfil.png'
 import valorheat from '../assets/icons/valorheat.svg'
 import poster from '../assets/posters/poster.png'
+import FilmeCard from '../components/FilmeCard.vue'
 
 const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
@@ -53,14 +54,7 @@ const filmesHeats = filmes.filter(filme =>
             <h2>Trending Heats</h2>
             <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
             <div class="heats">
-                <div v-for="(filme) in filmesHeats" :key="filme.id">
-                    <img :src="filme.poster">
-                    <div>
-                        <h3>{{ filme.titulo }}</h3>
-                        <p>{{ filme.ano }} - {{ filme.diretor }}</p>
-                        <p class="genero">{{ filme.genero }}</p>
-                    </div> 
-                </div>            
+                <FilmeCard v-for="filme in filmesHeats" :key="filme.id" :filme="filme" />
             </div>
         </section>
 
@@ -208,10 +202,14 @@ const filmesHeats = filmes.filter(filme =>
 }
 .carousel {
     width: 100%;
-    max-width: 1152px;
-    max-height: 560px;
 }
-
+.carousel-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1152 / 560;
+    object-fit: cover;
+}
 .carousel-inner {
     border-radius: 8px;
     overflow: hidden;
@@ -228,11 +226,13 @@ const filmesHeats = filmes.filter(filme =>
     display: flex;
     justify-content: space-between;
     align-items: end;
-    padding: 40px;
+    padding: 3.5%;
+    box-sizing: border-box;
 }
 .informacoes {
     color: white;
-    width: 430px;
+    width: 40%;
+    max-width: 430px;
 }
 .informacoes h2 {
     font-family: "Archivo Black";
@@ -246,19 +246,29 @@ const filmesHeats = filmes.filter(filme =>
     background-color: #171313;
     border: solid 1px #332C2C;
     border-radius: 20px;
-    padding: 20px;
-    width: 230px;
+    padding: 15px;
+    width: 20%;
+    max-width: 230px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
 }
 .botoes button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
     padding: 5px;
     border-radius: 6px;
     font-family: "Raleway";
     font-size: 12px;
 }
 .botoes button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
     margin: 4px;
 }
 .avaliacao {
@@ -277,10 +287,12 @@ section {
 }
 section h2 {
     font-family: "Space Grotesk";
+    font-size: 24px;
     color: white;
 }
 .infoheat {
     font-family: "Manrope";
+    font-size: 15px;
     border-bottom: solid 1px #8E8885;
     width: 100%;
     padding-bottom: 10px;
@@ -290,7 +302,7 @@ section h2 {
 }
 .heats {
     display: flex;
-    gap: 32px;
+    gap: clamp(12px, 2vw, 32px);
     width: 100%;
 }
 .heats > div {
@@ -298,29 +310,7 @@ section h2 {
     border-radius: 8px;
     flex: 1;
     min-width: 0;
-}
-.filmes img {
-    border-radius: 8px;
-    width: 100%;
-    max-width: 259px;
-    max-height: 392px;
-    object-fit: cover;
-}
-.filmes div div div {
-    padding: 10px;
-}
-.filmes h3 {
-    font-family: "Archivo Black";
-    font-size: 15px;
-    color: white;
-}
-.filmes div p {
-    font-family: "Manrope";
-    font-size: 13px;
-    color: #FFD0B0;
-}
-.genero {
-    font-family: "IBM Plex Mono";
+    box-sizing: border-box;
 }
 .opinioes {
     display: flex;
