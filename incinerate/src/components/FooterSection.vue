@@ -1,8 +1,19 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import perfil from '../assets/icons/perfil.png'
 import config from '../assets/icons/config.svg'
 import insta from '../assets/icons/insta.svg'
 import twitter from '../assets/icons/twitter.svg'
+
+import profile from './ProfileModal.vue'
+const perfilAberto = ref(false)
+function abrirPerfil() {
+    perfilAberto.value = true
+}
+
+function fecharPerfil() {
+    perfilAberto.value = false
+}
 </script>
 
 <template>

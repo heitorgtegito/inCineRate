@@ -1,7 +1,5 @@
 <script setup lang="ts">
-defineProps<{
-    aberto: boolean
-}>();
+defineProps<{aberto: boolean}>();
 
 defineEmits(['fechar']);
 </script>
