@@ -42,7 +42,7 @@
                 </li>
                 <li>
                     <img :src="playlist" alt="">
-                    <a href="">Playlists</a>
+                    <RouterLink to="/playlists">Playlists</RouterLink>
                 </li>
             </ul>
         </nav>
