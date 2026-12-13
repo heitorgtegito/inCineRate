@@ -3,7 +3,9 @@ import { filmes } from '../data/filmesData'
 import { Flame, BookmarkPlus } from '@lucide/vue'
 import perfil from '../assets/icons/perfil.png'
 import poster from '../assets/posters/poster.png'
+import jaburnlist from '../assets/icons/listjaadd.svg'
 import FilmeCard from '../components/FilmeCard.vue'
+import { useBurnListStore } from '@/stores/useBurnListStore'
 
 const idsCarrossel = [1, 2, 3]
 const filmesCarrossel = filmes.filter(filme =>
@@ -13,6 +15,7 @@ const idsHeats = [1, 2, 3, 4]
 const filmesHeats = filmes.filter(filme =>
     idsHeats.includes(filme.id)
 )
+const burnListStore = useBurnListStore()
 </script>
 
 <template>
@@ -29,7 +32,12 @@ const filmesHeats = filmes.filter(filme =>
 
                         <div class="botoes">
                             <button class="avaliacao"><Flame :size="20" :strokeWidth="2.5" />Rate Combustion</button>
-                            <button class="burnlist"><BookmarkPlus :size="20" :strokeWidth="1.75" />Burn List</button>
+                            <button class="burnlist" @click="burnListStore.estaNaBurnlist(filme.id) ? burnListStore.removerFilme(filme.id) : burnListStore.adicionarFilme(filme.id)">
+                                <BookmarkPlus :size="20" :strokeWidth="1.75" :color="burnListStore.estaNaBurnlist(filme.id) ? '#FF572E' : '8E8885'"/>
+                                <span v-if="burnListStore.estaNaBurnlist(filme.id)">Já está na Burn List</span>
+                                <span v-else>Burn List</span>
+                                <BookmarkPlus :size="20" :strokeWidth="1.75" />
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -244,8 +252,8 @@ const filmesHeats = filmes.filter(filme =>
     border: solid 1px #332C2C;
     border-radius: 20px;
     padding: 15px;
-    width: 20%;
-    max-width: 230px;
+    width: 25%;
+    max-width: 260px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -255,19 +263,26 @@ const filmesHeats = filmes.filter(filme =>
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 4px;
     width: 100%;
     gap: 4px;
     min-height: 40px;
     padding: 5px;
     border-radius: 6px;
     font-family: "Raleway";
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+.botoes button:hover {
+    transform: scale(1.02);
+    margin: 2px 0;
     font-size: 14px;
 }
 .botoes button img {
     width: 20px;
     height: 20px;
     object-fit: contain;
-    margin: 4px;
+    margin: 0;
 }
 .avaliacao {
     font-weight: bold;

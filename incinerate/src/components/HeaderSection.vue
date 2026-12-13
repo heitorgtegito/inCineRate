@@ -39,6 +39,7 @@
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Manrope:wght@200..800&family=Space+Grotesk:wght@300..700&display=swap');
+
 header {
     display: flex;
     flex-direction: column;
@@ -132,6 +133,9 @@ li a{
     padding: 8px 12px;
     background-color: #332C2C;
     border-radius: 4px;
+    border-left: 3px solid transparent;
+    transition: transform 0.2s ease, margin 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
 }
 li a.router-link-active.router-link-exact-active {
     margin-left: 0;
@@ -144,5 +148,26 @@ nav a {
     font-weight: bold;
     text-decoration: none;
     color: #8E8885;
+    transition: color 0.2s ease;
+}
+li:hover {
+    transform: scale(1.02);
+    margin: 2px 0;
+    border-left-color: #FF572E;
+}
+li:hover a {
+    color: #FF572E;
+}
+li:hover img {
+    filter: brightness(0) saturate(100%) invert(42%) sepia(79%) saturate(2650%) hue-rotate(340deg) brightness(101%) contrast(101%);
+}
+li:has(a.router-link-active) {
+    border-left-color: #FF572E;
+}
+li:has(a.router-link-active) a {
+    color: #FF572E;
+}
+li:has(a.router-link-active) img {
+    filter: brightness(0) saturate(100%) invert(42%) sepia(79%) saturate(2650%) hue-rotate(340deg) brightness(101%) contrast(101%);
 }
 </style>
