@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { filmes } from '../data/filmesData'
 import FilmeCard from '../components/FilmeCard.vue'
-import seta from '../assets/icons/Setinha.svg'
+import {ChevronRight} from '@lucide/vue'
 
 const mostrarMaisDrama = ref(false)
 const mostrarMaisFantasy = ref(false)
@@ -31,7 +31,7 @@ const mostrarMaisFantasy = ref(false)
                     <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
                 </div>
                 <div class="sort">
-                    <p>Sorted by <button>Popularity <img :src="seta" alt=""></button></p>
+                    <p>Sorted by <button>Popularity <ChevronRight/></button></p>
                 </div>
             </div>
 
@@ -53,13 +53,13 @@ const mostrarMaisFantasy = ref(false)
                     <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
                 </div>
                 <div class="sort">
-                    <p>Sorted by <button>Popularity <img :src="seta" alt=""></button></p>
+                    <p>Sorted by <button>Popularity <ChevronRight/></button></p>
                 </div>
             </div>
 
             <div class="filmes">
                 <template v-for="repeticao in (mostrarMaisFantasy ? 3 : 1)" :key="repeticao">
-                    <FilmeCard v-for="filme in filmes.filter(filme => filme.genero === 'Fantasy')":key="`${repeticao}-${filme.id}`" :filme="filme" />
+                    <FilmeCard v-for="filme in filmes.filter(filme => filme.genero === 'Fantasy')" :key="`${repeticao}-${filme.id}`" :filme="filme" />
                 </template>
             </div>
 
@@ -80,7 +80,6 @@ const mostrarMaisFantasy = ref(false)
     box-sizing: border-box;
     border: 2px solid #332C2C;
     border-radius: 5px;
-    padding: 0 10px;
 }
 
 .discover section {

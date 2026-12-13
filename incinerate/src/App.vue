@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import HeaderSection from './components/HeaderSection.vue';
   import FooterSection from './components/FooterSection.vue';
+  import ProfileModal from './components/ProfileModal.vue';
 </script>
 
 <template>
@@ -11,6 +12,7 @@
   <main>
     <RouterView />
   </main>
+  <ProfileModal />
 </template>
 
 <style scoped>
@@ -30,9 +32,12 @@ aside {
     border-left: none;
 }
 main {
-    width: calc(80vw - 8px);
+    width: calc(80vw - 2vw);
     min-width: 0;
-    margin-left: calc(20vw + 8px);
+    margin-left: calc(20vw + 1vw);
     box-sizing: border-box;
+}
+main div {
+  padding: 1rem;
 }
 </style>

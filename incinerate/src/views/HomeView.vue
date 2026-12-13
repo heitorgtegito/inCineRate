@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { filmes } from '../data/filmesData'
-import burnlist from '../assets/icons/listadd.svg'
-import rate from '../assets/icons/ratecomb.svg'
+import { Flame, BookmarkPlus } from '@lucide/vue'
 import perfil from '../assets/icons/perfil.png'
-import valorheat from '../assets/icons/valorheat.svg'
 import poster from '../assets/posters/poster.png'
 import jaburnlist from '../assets/icons/listjaadd.svg'
 import FilmeCard from '../components/FilmeCard.vue'
@@ -33,12 +31,12 @@ const burnListStore = useBurnListStore()
                         </div>
 
                         <div class="botoes">
-                            <button class="avaliacao"><img :src="rate" alt="">Rate Combustion</button>
+                            <button class="avaliacao"><Flame :size="20" :strokeWidth="2.5" />Rate Combustion</button>
                             <button class="burnlist" @click="burnListStore.estaNaBurnlist(filme.id) ? burnListStore.removerFilme(filme.id) : burnListStore.adicionarFilme(filme.id)">
-                                <img v-if="burnListStore.estaNaBurnlist(filme.id)" :src="jaburnlist" alt="">
-                                <img v-else :src="burnlist" alt="">
+                                <BookmarkPlus :size="20" :strokeWidth="1.75" :color="burnListStore.estaNaBurnlist(filme.id) ? '#FF572E' : '8E8885'"/>
                                 <span v-if="burnListStore.estaNaBurnlist(filme.id)">Já está na Burn List</span>
                                 <span v-else>Burn List</span>
+                                <BookmarkPlus :size="20" :strokeWidth="1.75" />
                             </button>
                         </div>
                     </div>
@@ -79,7 +77,7 @@ const burnListStore = useBurnListStore()
                             <p>Reviewed <a href="">Star Wars</a></p>
                         </div>
                         <div class="valorheat">
-                            <p><img :src="valorheat">98% Heat</p>
+                            <p><Flame :size="12" :strokeWidth="2.5" color="#FF572E" />98% Heat</p>
                         </div>
                     </div>
 
@@ -93,7 +91,7 @@ const burnListStore = useBurnListStore()
                             <p>Reviewed <a href="">Star Wars</a></p>
                         </div>
                         <div class="valorheat">
-                            <p><img :src="valorheat">98% Heat</p>
+                            <p><Flame :size="12" :strokeWidth="2.5" color="#FF572E" />98% Heat</p>
                         </div>
                     </div>
 
@@ -206,7 +204,6 @@ const burnListStore = useBurnListStore()
     box-sizing: border-box;
     border: 2px solid #332C2C;
     border-radius: 5px;
-    padding: 0 10px;
 }
 .carousel {
     width: 100%;
@@ -268,6 +265,7 @@ const burnListStore = useBurnListStore()
     justify-content: center;
     gap: 4px;
     width: 100%;
+    gap: 4px;
     min-height: 40px;
     padding: 5px;
     border-radius: 6px;
@@ -278,6 +276,7 @@ const burnListStore = useBurnListStore()
 .botoes button:hover {
     transform: scale(1.02);
     margin: 2px 0;
+    font-size: 14px;
 }
 .botoes button img {
     width: 20px;
@@ -389,6 +388,9 @@ section h2 {
     border-radius: 6px;
 }
 .valorheat p {
+    display: flex;
+    gap: 2px;
+    align-items: center;
     margin-top: 4px;
     font-size: 11px;
     color: #FFD0B0;
