@@ -49,7 +49,7 @@ const mostrarMaisFantasy = ref(false)
         <section class="categoria">
             <div class="infocateg">
                 <div>
-                    <h2>Fantasy</h2>
+                    <h2>Fantasia</h2>
                     <p class="infoheat">Films burning up, discussions, igniting debates and dominating the community index.</p>
                 </div>
                 <div class="sort">

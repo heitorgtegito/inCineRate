@@ -214,6 +214,7 @@ const burnListStore = useBurnListStore()
     height: auto;
     aspect-ratio: 1152 / 560;
     object-fit: cover;
+    filter: brightness(70%);
 }
 .carousel-inner {
     border-radius: 8px;
