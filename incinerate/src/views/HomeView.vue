@@ -33,10 +33,9 @@ const burnListStore = useBurnListStore()
                         <div class="botoes">
                             <button class="avaliacao"><Flame :size="20" :strokeWidth="2.5" />Rate Combustion</button>
                             <button class="burnlist" @click="burnListStore.estaNaBurnlist(filme.id) ? burnListStore.removerFilme(filme.id) : burnListStore.adicionarFilme(filme.id)">
-                                <BookmarkPlus :size="20" :strokeWidth="1.75" :color="burnListStore.estaNaBurnlist(filme.id) ? '#FF572E' : '8E8885'"/>
+                                <BookmarkPlus :size="20" :strokeWidth="1.75" :color="burnListStore.estaNaBurnlist(filme.id) ? '#FF572E' : '#8E8885'"/>
                                 <span v-if="burnListStore.estaNaBurnlist(filme.id)">Já está na Burn List</span>
                                 <span v-else>Burn List</span>
-                                <BookmarkPlus :size="20" :strokeWidth="1.75" />
                             </button>
                         </div>
                     </div>
